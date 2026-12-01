@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CBT Ujian Sekolah - SMAN Jenggawah</title>
+
+  <!-- PWA Manifest & Ikon Aplikasi -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <!-- Mode Layar Penuh Layaknya Aplikasi Native -->
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CBT SMANJ">
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #1e3a8a;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Splash Screen Saat Membuka Aplikasi */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #312e81 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 50;
+      transition: opacity 0.35s ease;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #splashScreen img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+    #splashScreen .title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    #splashScreen .sub {
+      font-size: 0.85rem;
+      color: #bfdbfe;
+    }
+    .loader {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-top: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #f1f5f9;
+    }
+
+    /* Banner Tombol Instal Aplikasi (Android Chrome) */
+    #installBanner {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 430px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 9999;
+    }
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .banner-left img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .banner-info {
+      font-size: 0.82rem;
+      line-height: 1.3;
+    }
+    .banner-info strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+    .banner-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    #btnInstallApp {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    #btnCloseInstall, #btnCloseIos {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Panduan Instalasi Khusus iPhone (Safari) */
+    #iosBanner {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 430px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 9999;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen Logo SMAN Jenggawah -->
+  <div id="splashScreen">
+    <img src="icon.png"
+         onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/11A7lZIc1X8TANSC4l8vfTpWABga3jeMW';"
+         alt="Logo SMAN Jenggawah">
+    <div class="title">CBT UJIAN SEKOLAH</div>
+    <div class="sub">SMAN Jenggawah</div>
+    <div class="loader"></div>
+  </div>
+
+  <!-- Iframe Layar Penuh CBT (Wajib allow="fullscreen" agar anti-cheat layar penuh aktif) -->
+  <iframe
+    id="cbtFrame"
+    src="https://script.google.com/macros/s/AKfycbyqYmwZR1vM_qEo8cYWvm7FdZeaKBNBvCcnevsbhv4MrKPBSxlwjkw0fSTwra7bKFCY/exec"
+    allow="fullscreen; autoplay"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Banner Instalasi Android -->
+  <div id="installBanner">
+    <div class="banner-left">
+      <img src="icon.png"
+           onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/11A7lZIc1X8TANSC4l8vfTpWABga3jeMW';"
+           alt="Logo">
+      <div class="banner-info">
+        <strong>Instal CBT SMAN Jenggawah</strong>
+        Pasang ke layar utama HP untuk ujian.
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button id="btnInstallApp">Instal</button>
+      <button id="btnCloseInstall" aria-label="Tutup">✕</button>
+    </div>
+  </div>
+
+  <!-- Banner Panduan Instalasi iOS (iPhone/iPad) -->
+  <div id="iosBanner">
+    <div>
+      <strong>Pasang Aplikasi di iPhone:</strong><br>
+      Ketuk ikon <b>Bagikan (↑)</b> lalu pilih <b>Tambah ke Layar Utama</b>.
+    </div>
+    <button id="btnCloseIos" aria-label="Tutup">✕</button>
+  </div>
+
+  <script>
+    const splash = document.getElementById('splashScreen');
+    const frame = document.getElementById('cbtFrame');
+
+    function hideSplash() {
+      splash.classList.add('hide');
+      setTimeout(() => { splash.style.display = 'none'; }, 380);
+    }
+    frame.addEventListener('load', hideSplash);
+    setTimeout(hideSplash, 4000);
+
+    // Registrasi Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    // Tangkap prompt instalasi Chrome Android
+    let deferredPrompt = null;
+    const banner = document.getElementById('installBanner');
+    const btnInstall = document.getElementById('btnInstallApp');
+    const btnClose = document.getElementById('btnCloseInstall');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      if (isStandalone) return;
+      deferredPrompt = e;
+      banner.style.display = 'flex';
+    });
+
+    btnInstall.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') banner.style.display = 'none';
+      deferredPrompt = null;
+    });
+
+    btnClose.addEventListener('click', () => { banner.style.display = 'none'; });
+    window.addEventListener('appinstalled', () => { banner.style.display = 'none'; });
+
+    // Tampilkan panduan khusus Safari iPhone jika belum terinstal
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const iosBanner = document.getElementById('iosBanner');
+    if (isIos && !isStandalone) {
+      iosBanner.style.display = 'flex';
+    }
+    document.getElementById('btnCloseIos').addEventListener('click', () => {
+      iosBanner.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
