@@ -23,58 +23,125 @@
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #312e81 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      overflow: hidden;
+    }
+
+    /* Halaman Gerbang Pilih Tingkat */
+    #gatewayView {
+      width: 100%;
       height: 100vh;
       height: 100dvh;
-      overflow: hidden;
-      background-color: #1e3a8a;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    /* Splash Screen Saat Membuka Aplikasi */
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #312e81 100%);
-      color: #ffffff;
+      overflow-y: auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      z-index: 50;
-      transition: opacity 0.35s ease;
+      padding: 20px;
     }
-    #splashScreen.hide {
-      opacity: 0;
-      pointer-events: none;
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      text-align: center;
     }
-    #splashScreen img {
-      width: 88px;
-      height: 88px;
+    .logo {
+      width: 84px;
+      height: 84px;
       object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      margin: 0 auto 12px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
     }
-    #splashScreen .title {
-      font-size: 1.15rem;
+    .title {
+      margin: 0;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      color: #0f172a;
+      letter-spacing: 0.3px;
     }
-    #splashScreen .sub {
-      font-size: 0.85rem;
-      color: #bfdbfe;
+    .subtitle {
+      margin: 4px 0 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1d4ed8;
     }
-    .loader {
-      width: 26px;
-      height: 26px;
-      border: 3px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      margin-top: 6px;
+    .prompt-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin: 0 0 12px;
+      font-weight: 600;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn-tingkat {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.18);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-tingkat:active {
+      transform: scale(0.98);
+    }
+    .btn-tingkat small {
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.9;
+      display: block;
+      text-align: left;
+      margin-top: 2px;
+    }
+    .btn-tingkat .left {
+      text-align: left;
+    }
+    .btn-tingkat .arrow {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .btn-x   { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .btn-xi  { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .btn-xii { background: linear-gradient(135deg, #4f46e5, #3730a3); }
 
-    iframe {
+    .note {
+      margin: 20px 0 0;
+      font-size: 0.74rem;
+      color: #64748b;
+      line-height: 1.45;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    /* Tampilan Layar Penuh Iframe CBT */
+    #frameView {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: #f1f5f9;
+      z-index: 20;
+    }
+    #cbtFrame {
       width: 100%;
       height: 100%;
       border: none;
@@ -82,15 +149,45 @@
       background: #f1f5f9;
     }
 
-    /* Banner Tombol Instal Aplikasi (Android Chrome) */
-    #installBanner {
+    /* Loading Overlay saat membuka server tingkat */
+    #loadingOverlay {
       display: none;
       position: fixed;
-      bottom: 16px;
+      inset: 0;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #312e81 100%);
+      color: #ffffff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 50;
+      text-align: center;
+      padding: 20px;
+    }
+    #loadingOverlay img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+    }
+    .loader {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Banner Instal Aplikasi Android & iOS */
+    #installBanner, #iosBanner {
+      display: none;
+      position: fixed;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
-      max-width: 430px;
+      max-width: 420px;
       background: #0f172a;
       color: #ffffff;
       padding: 12px 14px;
@@ -101,6 +198,8 @@
       justify-content: space-between;
       gap: 10px;
       z-index: 9999;
+      font-size: 0.8rem;
+      line-height: 1.35;
     }
     .banner-left {
       display: flex;
@@ -109,21 +208,13 @@
       min-width: 0;
     }
     .banner-left img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
       background: #ffffff;
-      border-radius: 9px;
+      border-radius: 8px;
       padding: 3px;
       flex-shrink: 0;
-    }
-    .banner-info {
-      font-size: 0.82rem;
-      line-height: 1.3;
-    }
-    .banner-info strong {
-      display: block;
-      font-size: 0.88rem;
     }
     .banner-actions {
       display: flex;
@@ -149,48 +240,72 @@
       font-size: 0.82rem;
       cursor: pointer;
     }
-
-    /* Panduan Instalasi Khusus iPhone (Safari) */
-    #iosBanner {
-      display: none;
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 430px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 14px;
-      border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 9999;
-      font-size: 0.8rem;
-      line-height: 1.35;
-    }
   </style>
 </head>
 <body>
-  <!-- Splash Screen Logo SMAN Jenggawah -->
-  <div id="splashScreen">
+
+  <!-- GERBANG PILIH TINGKAT KELAS -->
+  <div id="gatewayView">
+    <div class="card">
+      <img class="logo"
+           src="icon.png"
+           onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/11A7lZIc1X8TANSC4l8vfTpWABga3jeMW';"
+           alt="Logo SMAN Jenggawah">
+      <h1 class="title">CBT UJIAN SEKOLAH</h1>
+      <p class="subtitle">SMAN Jenggawah</p>
+
+      <p class="prompt-label">Pilih server sesuai tingkat kelas Anda:</p>
+
+      <div class="btn-group">
+        <button class="btn-tingkat btn-x" onclick="bukaServer('X')">
+          <div class="left">
+            Ujian Kelas X
+            <small>Peserta &amp; Proktor Tingkat X</small>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+
+        <button class="btn-tingkat btn-xi" onclick="bukaServer('XI')">
+          <div class="left">
+            Ujian Kelas XI
+            <small>Peserta &amp; Proktor Tingkat XI</small>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+
+        <button class="btn-tingkat btn-xii" onclick="bukaServer('XII')">
+          <div class="left">
+            Ujian Kelas XII
+            <small>Peserta &amp; Proktor Tingkat XII</small>
+          </div>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+
+      <p class="note">
+        Pastikan memilih tingkat kelas yang sesuai agar NIS Anda terbaca oleh sistem.
+      </p>
+    </div>
+  </div>
+
+  <!-- LAYAR UJIAN (IFRAME APPS SCRIPT) -->
+  <div id="frameView">
+    <iframe
+      id="cbtFrame"
+      src="about:blank"
+      allow="fullscreen; autoplay"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay">
     <img src="icon.png"
          onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/11A7lZIc1X8TANSC4l8vfTpWABga3jeMW';"
          alt="Logo SMAN Jenggawah">
-    <div class="title">CBT UJIAN SEKOLAH</div>
-    <div class="sub">SMAN Jenggawah</div>
+    <div id="loadingText" style="font-weight:700;font-size:1rem;">Menghubungkan ke server ujian...</div>
     <div class="loader"></div>
   </div>
-
-  <!-- Iframe Layar Penuh CBT (Wajib allow="fullscreen" agar anti-cheat layar penuh aktif) -->
-  <iframe
-    id="cbtFrame"
-    src="https://script.google.com/macros/s/AKfycbyqYmwZR1vM_qEo8cYWvm7FdZeaKBNBvCcnevsbhv4MrKPBSxlwjkw0fSTwra7bKFCY/exec"
-    allow="fullscreen; autoplay"
-    allowfullscreen>
-  </iframe>
 
   <!-- Banner Instalasi Android -->
   <div id="installBanner">
@@ -198,8 +313,8 @@
       <img src="icon.png"
            onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/11A7lZIc1X8TANSC4l8vfTpWABga3jeMW';"
            alt="Logo">
-      <div class="banner-info">
-        <strong>Instal CBT SMAN Jenggawah</strong>
+      <div>
+        <strong style="display:block;">Instal CBT SMAN Jenggawah</strong>
         Pasang ke layar utama HP untuk ujian.
       </div>
     </div>
@@ -209,7 +324,7 @@
     </div>
   </div>
 
-  <!-- Banner Panduan Instalasi iOS (iPhone/iPad) -->
+  <!-- Banner Panduan iPhone (Safari) -->
   <div id="iosBanner">
     <div>
       <strong>Pasang Aplikasi di iPhone:</strong><br>
@@ -219,30 +334,74 @@
   </div>
 
   <script>
-    const splash = document.getElementById('splashScreen');
-    const frame = document.getElementById('cbtFrame');
+    // =========================================================================
+    // GANTI 3 LINK DI BAWAH INI DENGAN URL WEB APP (/exec) DARI 3 AKUN GOOGLE
+    // =========================================================================
+    const SERVER_URLS = {
+      X:   'https://script.google.com/macros/s/AKfycbyqYmwZR1vM_qEo8cYWvm7FdZeaKBNBvCcnevsbhv4MrKPBSxlwjkw0fSTwra7bKFCY/exec',
+      XI:  'https://script.google.com/macros/s/AKfycbyqYmwZR1vM_qEo8cYWvm7FdZeaKBNBvCcnevsbhv4MrKPBSxlwjkw0fSTwra7bKFCY/exec',
+      XII: 'https://script.google.com/macros/s/AKfycbyqYmwZR1vM_qEo8cYWvm7FdZeaKBNBvCcnevsbhv4MrKPBSxlwjkw0fSTwra7bKFCY/exec'
+    };
 
-    function hideSplash() {
-      splash.classList.add('hide');
-      setTimeout(() => { splash.style.display = 'none'; }, 380);
+    const gatewayView = document.getElementById('gatewayView');
+    const frameView = document.getElementById('frameView');
+    const cbtFrame = document.getElementById('cbtFrame');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+
+    let loadFallbackTimer = null;
+
+    function bukaServer(tingkat) {
+      const url = (SERVER_URLS[tingkat] || '').trim();
+      if (!url || url.indexOf('URL_WEB_APP_') === 0) {
+        alert('Server CBT Kelas ' + tingkat + ' belum diatur oleh panitia.');
+        return;
+      }
+
+      loadingText.textContent = 'Membuka Server CBT Kelas ' + tingkat + '...';
+      loadingOverlay.style.display = 'flex';
+      gatewayView.style.display = 'none';
+      frameView.style.display = 'block';
+      document.getElementById('installBanner').style.display = 'none';
+      document.getElementById('iosBanner').style.display = 'none';
+
+      cbtFrame.src = url;
+
+      clearTimeout(loadFallbackTimer);
+      loadFallbackTimer = setTimeout(() => {
+        loadingOverlay.style.display = 'none';
+      }, 5000);
     }
-    frame.addEventListener('load', hideSplash);
-    setTimeout(hideSplash, 4000);
 
-    // Registrasi Service Worker
+    cbtFrame.addEventListener('load', () => {
+      if (cbtFrame.src && cbtFrame.src !== 'about:blank') {
+        clearTimeout(loadFallbackTimer);
+        loadingOverlay.style.display = 'none';
+      }
+    });
+
+    // Terima perintah tombol "← Ganti Pilihan Tingkat" dari halaman Login Apps Script
+    window.addEventListener('message', (event) => {
+      if (event.data === 'CBT_KEMBALI_GERBANG') {
+        cbtFrame.src = 'about:blank';
+        frameView.style.display = 'none';
+        loadingOverlay.style.display = 'none';
+        gatewayView.style.display = 'flex';
+      }
+    });
+
+    // Registrasi Service Worker PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
+    // Prompt Instal Android Chrome
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-    // Tangkap prompt instalasi Chrome Android
     let deferredPrompt = null;
     const banner = document.getElementById('installBanner');
     const btnInstall = document.getElementById('btnInstallApp');
-    const btnClose = document.getElementById('btnCloseInstall');
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -259,17 +418,15 @@
       deferredPrompt = null;
     });
 
-    btnClose.addEventListener('click', () => { banner.style.display = 'none'; });
+    document.getElementById('btnCloseInstall').addEventListener('click', () => { banner.style.display = 'none'; });
     window.addEventListener('appinstalled', () => { banner.style.display = 'none'; });
 
-    // Tampilkan panduan khusus Safari iPhone jika belum terinstal
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const iosBanner = document.getElementById('iosBanner');
     if (isIos && !isStandalone) {
-      iosBanner.style.display = 'flex';
+      document.getElementById('iosBanner').style.display = 'flex';
     }
     document.getElementById('btnCloseIos').addEventListener('click', () => {
-      iosBanner.style.display = 'none';
+      document.getElementById('iosBanner').style.display = 'none';
     });
   </script>
 </body>
